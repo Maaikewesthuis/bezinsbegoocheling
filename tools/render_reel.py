@@ -85,8 +85,9 @@ def build(poem):
     items, t = [], 0.0  # (tekst, font, x, y, kleur, starttijd, duur)
     y = top
     if title:
-        items.append((title, ft, LEFT, y, INK, t, T_TITLE_IN))
-        t += T_TITLE_IN + T_TITLE_HOLD
+        # titel staat er vanaf het eerste beeld: dat beeld is ook de omslag van de Reel
+        items.append((title, ft, LEFT, y, INK, -1.0, 0.01))
+        t += T_TITLE_HOLD
         y += int(TITLE * 1.3) + TITLE_GAP
     asc, desc = fb.getmetrics()
     for r in rows:
@@ -97,7 +98,7 @@ def build(poem):
             t += T_LINE_IN + T_LINE_HOLD
         y += BODY_LH
     sw = probe.textlength(SIGNATURE, font=fs)
-    items.append((SIGNATURE, fs, (W - sw) / 2, SIGN_Y, SIGN, 0.0, 0.8))
+    items.append((SIGNATURE, fs, (W - sw) / 2, SIGN_Y, SIGN, -1.0, 0.01))
     return items, t + T_END
 
 
